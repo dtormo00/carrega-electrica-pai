@@ -22,7 +22,7 @@ Projecte final de **Programació d'Aplicacions a Internet** (UAB, Grau de Gesti�
 
 **Part 2:** els apartats 2.1 (total de registres) i 2.2 (dia de la setmana amb més accidents) funcionen. Pendent: 2.3 (accidents per districte) i 2.4 (selector de districte).
 
-**Part 3:** lloc creat a WordPress.com amb el tema Twenty Twenty-Five, títol personalitzat i 4 pàgines inicials al menú (Inici, Com funciona?, On es carrega?, Ajudes i ZBE). Pendent: 2 categories, 3 entrades amb imatges i completar els continguts.
+**Part 3:** lloc publicat a WordPress.com amb el tema Twenty Twenty-Five i títol personalitzat. Té 5 pàgines al menú (Inici, Com funciona?, On es carrega?, Ajudes i ZBE i Notícies), 2 categories pròpies (Recàrrega, Ajudes i normativa) i 3 entrades amb text i imatges d'Openverse amb llicència lliure.
 
 **Part 4:** hi ha la pàgina d'inici amb menú responsive i 4 pàgines interiors. La pàgina «On carregar» té un mapa interactiu de Barcelona amb els 134 punts de recàrrega públics d'Endolla Barcelona, filtres per tipus de càrrega, ubicació i adreça, un comptador i un llistat que centra el mapa en el punt triat. Pendent: els continguts de les altres pàgines, la calculadora d'estalvi i el simulador de càrrega.
 
