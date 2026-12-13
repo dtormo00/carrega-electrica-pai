@@ -1,0 +1,286 @@
+/* Càrrega Elèctrica · Estils de les pàgines de contingut («Com funciona» i «Ajudes i ZBE») */
+
+.entradeta {
+  max-width: 65ch;
+  color: var(--text-suau);
+  font-size: 1.1rem;
+}
+
+/* Índex de la pàgina amb enllaços interns */
+.index-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.index-pagina a {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--vora);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.index-pagina a:hover,
+.index-pagina a:focus-visible {
+  border-color: var(--verd);
+  background: var(--verd-clar);
+}
+
+/* Cada bloc de contingut */
+.bloc {
+  padding-top: 2.5rem;
+  scroll-margin-top: 70px; /* que el títol no quedi sota la capçalera fixa */
+}
+
+.bloc h2 {
+  margin-top: 0;
+  font-size: 1.7rem;
+}
+
+.bloc > p {
+  max-width: 75ch;
+}
+
+.llista-punts-clau {
+  max-width: 75ch;
+  padding-left: 1.2rem;
+}
+
+.llista-punts-clau li {
+  margin-bottom: 0.4rem;
+}
+
+.llista-punts-clau li::marker {
+  color: var(--verd);
+}
+
+.consell {
+  max-width: 75ch;
+  padding: 0.9rem 1.1rem;
+  border-left: 5px solid var(--groc);
+  border-radius: 10px;
+  background: #fff8dc;
+}
+
+.nota-font {
+  color: var(--text-suau);
+  font-size: 0.85rem;
+}
+
+/* ---------- Taules ---------- */
+.taula-desplacable {
+  overflow-x: auto; /* en mòbil la taula es desplaça dins del seu marc */
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  background: var(--blanc);
+}
+
+.taula {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.taula caption {
+  padding: 0.8rem 1rem 0.4rem;
+  color: var(--text-suau);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.taula th,
+.taula td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--vora);
+  text-align: left;
+  vertical-align: top;
+}
+
+.taula thead th {
+  background: var(--verd-fosc);
+  color: var(--blanc);
+}
+
+.taula tbody tr:nth-child(even) {
+  background: var(--fons);
+}
+
+.taula tbody tr:last-child th,
+.taula tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Pestanyes (Com funciona) ---------- */
+.pestanyes {
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  background: var(--blanc);
+  overflow: hidden;
+}
+
+.pestanyes-llista {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--vora);
+  background: var(--fons);
+}
+
+.pestanyes-llista button {
+  flex: 1 1 auto;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-suau);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pestanyes-llista button:hover {
+  color: var(--verd-fosc);
+}
+
+.pestanyes-llista button[aria-selected="true"] {
+  border-bottom-color: var(--verd);
+  background: var(--blanc);
+  color: var(--verd-fosc);
+}
+
+.pestanya-panell {
+  padding: 1.25rem 1.5rem;
+}
+
+.pestanya-panell h3 {
+  margin-top: 0;
+}
+
+/* ---------- Targetes d'ajudes (Ajudes i ZBE) ---------- */
+.targeta-dada {
+  display: block;
+  margin: 0.4rem 0;
+  color: var(--verd);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.avis-oficial {
+  max-width: 75ch;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--vora);
+  border-left: 5px solid var(--verd);
+  border-radius: 10px;
+  background: var(--blanc);
+  font-size: 0.92rem;
+}
+
+/* ---------- Preguntes freqüents desplegables ---------- */
+.acordio {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 850px;
+}
+
+.acordio-element {
+  border: 1px solid var(--vora);
+  border-radius: 12px;
+  background: var(--blanc);
+  overflow: hidden;
+}
+
+.acordio-boto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acordio-boto:hover,
+.acordio-boto:focus-visible {
+  background: var(--verd-clar);
+}
+
+/* Signe + que gira i es converteix en × quan la resposta és oberta */
+.acordio-boto::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--verd);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.acordio-boto[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+.acordio-resposta {
+  padding: 0 1.2rem 1rem;
+  color: var(--text-suau);
+}
+
+.acordio-resposta p {
+  margin: 0;
+}
+
+.mite {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.acordio-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.acordio-controls button {
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--verd);
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--verd-fosc);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acordio-controls button:hover {
+  background: var(--verd-clar);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .bloc h2 {
+    font-size: 1.4rem;
+  }
+
+  .pestanyes-llista button {
+    flex-basis: 50%;
+  }
+
+  .pestanya-panell {
+    padding: 1rem;
+  }
+}

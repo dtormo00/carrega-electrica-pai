@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Com funciona un cotxe elèctric: bateria, autonomia, tipus de càrrega, connectors i diferències amb un cotxe de combustió.">
   <title>Com funciona el cotxe elèctric · Càrrega Elèctrica</title>
   <link rel="stylesheet" href="../css/estils.css">
+  <link rel="stylesheet" href="../css/contingut.css">
   <script src="../js/menu.js" defer></script>
+  <script src="../js/pestanyes.js" defer></script>
 </head>
 <body>
   <header class="capcalera">
@@ -31,8 +34,136 @@
 
   <main class="contenidor seccio pagina-interior">
     <h1>Com funciona el cotxe elèctric</h1>
-    <p>Bateria, autonomia real, tipus de connectors (Schuko, Tipus 2, CCS) i diferències amb un cotxe de combustió.</p>
-    <p class="avis-construccio">Pàgina en construcció: el contingut complet s'afegirà per al lliurament final.</p>
+    <p class="entradeta">Un cotxe elèctric és més senzill del que sembla: una bateria guarda l'energia i un motor elèctric la converteix en moviment. Aquí t'expliquem el que cal saber abans de fer el pas.</p>
+
+    <nav class="index-pagina" aria-label="Continguts de la pàgina">
+      <a href="#peces">Les peces clau</a>
+      <a href="#autonomia">Autonomia</a>
+      <a href="#carrega">Tipus de càrrega</a>
+      <a href="#connectors">Connectors</a>
+      <a href="#comparativa">Elèctric vs. combustió</a>
+    </nav>
+
+    <!-- 1. Peces clau -->
+    <section class="bloc" id="peces" aria-labelledby="titol-peces">
+      <h2 id="titol-peces">Les peces clau</h2>
+      <div class="graella-targetes">
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🔋</span>
+          <h3>Bateria</h3>
+          <p>És el «dipòsit». Es mesura en <strong>kWh</strong>: un utilitari sol tenir entre 40 i 60 kWh, i una berlina, entre 70 i 100 kWh. Va sota el terra del cotxe, cosa que en baixa el centre de gravetat.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">⚙️</span>
+          <h3>Motor elèctric</h3>
+          <p>Té molt poques peces mòbils i aprofita prop del 90 % de l'energia (un motor de gasolina, al voltant del 30 %). Dona tota la força des de zero: per això accelera tan bé a la ciutat.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">♻️</span>
+          <h3>Frenada regenerativa</h3>
+          <p>Quan aixeques el peu de l'accelerador o frenes, el motor funciona com un generador i torna energia a la bateria. A la ciutat, amb tantes parades, es nota molt.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🔌</span>
+          <h3>Carregador de bord</h3>
+          <p>Converteix el corrent altern de la xarxa en corrent continu per a la bateria. La seva potència (sovint 7–11 kW) limita la velocitat de càrrega en endolls de corrent altern.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Autonomia -->
+    <section class="bloc" id="autonomia" aria-labelledby="titol-autonomia">
+      <h2 id="titol-autonomia">Autonomia: quants quilòmetres fa de debò?</h2>
+      <p>L'autonomia homologada (cicle WLTP) és orientativa. A la pràctica depèn de la velocitat, la temperatura i la manera de conduir. A la ciutat, un elèctric gasta <strong>menys</strong> que a l'autopista, al revés que un cotxe de combustió.</p>
+      <ul class="llista-punts-clau">
+        <li><strong>Ciutat:</strong> consum baix (12–16 kWh/100 km) gràcies a la frenada regenerativa.</li>
+        <li><strong>Autopista a 120 km/h:</strong> el consum puja (18–22 kWh/100 km) i l'autonomia baixa un 20–30 %.</li>
+        <li><strong>Fred intens i climatització:</strong> poden restar un 10–20 % d'autonomia.</li>
+        <li><strong>Ús diari:</strong> la majoria de desplaçaments a Barcelona són de menys de 30 km al dia; amb una bateria de 50 kWh pots passar una setmana sense carregar.</li>
+      </ul>
+      <p class="consell">💡 Truc: per allargar la vida de la bateria, en el dia a dia carrega fins al 80 % i deixa el 100 % per als viatges llargs.</p>
+    </section>
+
+    <!-- 3. Tipus de càrrega -->
+    <section class="bloc" id="carrega" aria-labelledby="titol-carrega">
+      <h2 id="titol-carrega">Tipus de càrrega</h2>
+      <p>La velocitat de càrrega depèn de la potència del punt de recàrrega i de la que accepta el cotxe. Temps orientatius per carregar una bateria de 60 kWh del 20 % al 80 %:</p>
+      <div class="taula-desplacable">
+        <table class="taula">
+          <caption>Comparació dels tipus de càrrega</caption>
+          <thead>
+            <tr><th scope="col">Tipus</th><th scope="col">Potència</th><th scope="col">On la trobes</th><th scope="col">Temps (20→80 %)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lenta</th><td>2,3–3,7 kW</td><td>Endoll domèstic (Schuko), aparcaments</td><td>10–16 h</td></tr>
+            <tr><th scope="row">Normal</th><td>7,4 kW</td><td>Wallbox a casa o a la feina</td><td>5–6 h</td></tr>
+            <tr><th scope="row">Semiràpida</th><td>11–22 kW</td><td>Punts públics al carrer i centres comercials</td><td>2–4 h</td></tr>
+            <tr><th scope="row">Ràpida</th><td>50 kW</td><td>Electrolineres i punts ràpids d'Endolla</td><td>45–60 min</td></tr>
+            <tr><th scope="row">Ultraràpida</th><td>150 kW o més</td><td>Estacions a les autopistes</td><td>20–30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Vols calcular-ho amb el teu cotxe? Prova el <a href="eines.html">simulador del temps de càrrega</a>, o mira <a href="on-carregar.html">on són els punts de càrrega de Barcelona</a>.</p>
+    </section>
+
+    <!-- 4. Connectors (pestanyes interactives) -->
+    <section class="bloc" id="connectors" aria-labelledby="titol-connectors">
+      <h2 id="titol-connectors">Connectors: quin endoll fa servir el meu cotxe?</h2>
+      <p>A Europa hi ha quatre tipus d'endoll. Tria'n un per veure'n les característiques:</p>
+
+      <div class="pestanyes" data-pestanyes>
+        <div class="pestanyes-llista" role="tablist" aria-label="Tipus de connectors">
+          <button type="button" role="tab" id="pestanya-schuko" aria-controls="panell-schuko" aria-selected="true">Schuko</button>
+          <button type="button" role="tab" id="pestanya-tipus2" aria-controls="panell-tipus2" aria-selected="false" tabindex="-1">Tipus 2</button>
+          <button type="button" role="tab" id="pestanya-ccs" aria-controls="panell-ccs" aria-selected="false" tabindex="-1">CCS Combo 2</button>
+          <button type="button" role="tab" id="pestanya-chademo" aria-controls="panell-chademo" aria-selected="false" tabindex="-1">CHAdeMO</button>
+        </div>
+
+        <div class="pestanya-panell" role="tabpanel" id="panell-schuko" aria-labelledby="pestanya-schuko">
+          <h3>Schuko (endoll domèstic)</h3>
+          <p>És l'endoll de casa de tota la vida. Permet carregar a 2,3–3,7 kW, de manera que és lent, però suficient per a una moto elèctrica o per recuperar els quilòmetres d'un dia a la nit. A Barcelona, molts punts d'Endolla en aparcaments són d'aquest tipus.</p>
+          <p><strong>Corrent:</strong> altern · <strong>Ideal per a:</strong> motos i càrregues nocturnes.</p>
+        </div>
+        <div class="pestanya-panell" role="tabpanel" id="panell-tipus2" aria-labelledby="pestanya-tipus2" hidden>
+          <h3>Tipus 2 (Mennekes)</h3>
+          <p>És l'estàndard europeu per a corrent altern: el porten tots els cotxes elèctrics nous venuts a la UE. És el que trobaràs als wallbox i a la majoria de punts públics semiràpids, fins a 22 kW.</p>
+          <p><strong>Corrent:</strong> altern · <strong>Ideal per a:</strong> casa, feina i punts públics al carrer.</p>
+        </div>
+        <div class="pestanya-panell" role="tabpanel" id="panell-ccs" aria-labelledby="pestanya-ccs" hidden>
+          <h3>CCS Combo 2</h3>
+          <p>Afegeix dos pins de corrent continu a sota del Tipus 2. És l'estàndard europeu de càrrega ràpida i ultraràpida (50–350 kW): el fan servir gairebé tots els fabricants.</p>
+          <p><strong>Corrent:</strong> continu · <strong>Ideal per a:</strong> viatges i càrregues ràpides.</p>
+        </div>
+        <div class="pestanya-panell" role="tabpanel" id="panell-chademo" aria-labelledby="pestanya-chademo" hidden>
+          <h3>CHAdeMO</h3>
+          <p>Estàndard japonès de càrrega ràpida (habitualment 50 kW). Està en retrocés a Europa, però encara el porten alguns models com el Nissan Leaf, i molts punts ràpids de Barcelona en mantenen un.</p>
+          <p><strong>Corrent:</strong> continu · <strong>Ideal per a:</strong> models que el porten de sèrie.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Comparativa -->
+    <section class="bloc" id="comparativa" aria-labelledby="titol-comparativa">
+      <h2 id="titol-comparativa">Elèctric vs. combustió</h2>
+      <div class="taula-desplacable">
+        <table class="taula">
+          <caption>Diferències principals per a un ús urbà</caption>
+          <thead>
+            <tr><th scope="col">Aspecte</th><th scope="col">⚡ Elèctric</th><th scope="col">⛽ Gasolina</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cost de l'energia cada 100 km</th><td>≈ 3 € carregant a casa</td><td>≈ 10 €</td></tr>
+            <tr><th scope="row">Manteniment</th><td>Sense oli, filtres ni embragatge; els frens es gasten menys</td><td>Revisions periòdiques i més peces de desgast</td></tr>
+            <tr><th scope="row">Emissions al carrer</th><td>Cap emissió pel tub d'escapament</td><td>CO₂, NOx i partícules</td></tr>
+            <tr><th scope="row">Soroll</th><td>Molt baix a velocitat urbana</td><td>Més elevat</td></tr>
+            <tr><th scope="row">Etiqueta DGT i ZBE</th><td>Etiqueta 0: accés lliure a la ZBE</td><td>Depèn de l'any: els més antics no poden entrar a la ZBE</td></tr>
+            <tr><th scope="row">Preu de compra</th><td>Més alt (es compensa en part amb <a href="ajudes.html">ajudes</a>)</td><td>Més baix</td></tr>
+            <tr><th scope="row">Reabastiment</th><td>Cal planificar on carregar</td><td>5 minuts a qualsevol gasolinera</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota-font">Xifres orientatives (preu domèstic de l'electricitat de ~0,18 €/kWh i gasolina a ~1,55 €/l).</p>
+    </section>
   </main>
 
   <footer class="peu">
