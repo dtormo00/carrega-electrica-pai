@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ajudes per comprar un cotxe elèctric, etiqueta 0 de la DGT, Zona de Baixes Emissions de Barcelona i mites sobre el vehicle elèctric.">
   <title>Ajudes, etiquetes i ZBE · Càrrega Elèctrica</title>
   <link rel="stylesheet" href="../css/estils.css">
+  <link rel="stylesheet" href="../css/contingut.css">
   <script src="../js/menu.js" defer></script>
+  <script src="../js/faq.js" defer></script>
 </head>
 <body>
   <header class="capcalera">
@@ -31,8 +34,141 @@
 
   <main class="contenidor seccio pagina-interior">
     <h1>Ajudes, etiquetes i ZBE</h1>
-    <p>Pla MOVES, etiqueta 0 de la DGT, Zona de Baixes Emissions i mites habituals sobre el vehicle elèctric.</p>
-    <p class="avis-construccio">Pàgina en construcció: el contingut complet s'afegirà per al lliurament final.</p>
+    <p class="entradeta">Passar-se a l'elèctric té avantatges més enllà de l'estalvi en combustible: ajudes a la compra, l'etiqueta 0 de la DGT i accés lliure a la Zona de Baixes Emissions de Barcelona.</p>
+
+    <nav class="index-pagina" aria-label="Continguts de la pàgina">
+      <a href="#etiqueta">Etiqueta 0</a>
+      <a href="#zbe">Zona de Baixes Emissions</a>
+      <a href="#ajudes">Ajudes i bonificacions</a>
+      <a href="#sense-garatge">Si no tens garatge</a>
+      <a href="#mites">Mites</a>
+    </nav>
+
+    <!-- 1. Etiqueta 0 -->
+    <section class="bloc" id="etiqueta" aria-labelledby="titol-etiqueta">
+      <h2 id="titol-etiqueta">L'etiqueta 0 de la DGT</h2>
+      <p>La DGT classifica els vehicles en quatre etiquetes ambientals (0, ECO, C i B) segons el que contaminen. L'etiqueta <strong>0 emissions</strong>, de color blau, és la que dona més avantatges a la ciutat. La tenen:</p>
+      <ul class="llista-punts-clau">
+        <li>Els cotxes <strong>100 % elèctrics</strong> (BEV).</li>
+        <li>Els <strong>híbrids endollables</strong> (PHEV) amb un mínim de 40 km d'autonomia elèctrica.</li>
+        <li>Els elèctrics d'<strong>autonomia estesa</strong> (EREV) i els de <strong>pila de combustible</strong> d'hidrogen.</li>
+      </ul>
+      <p class="consell">💡 Pots consultar l'etiqueta de qualsevol cotxe amb la matrícula al web de la DGT.</p>
+    </section>
+
+    <!-- 2. ZBE -->
+    <section class="bloc" id="zbe" aria-labelledby="titol-zbe">
+      <h2 id="titol-zbe">La Zona de Baixes Emissions (ZBE) Rondes de Barcelona</h2>
+      <p>Des del 2020, la ZBE Rondes limita la circulació dels vehicles més contaminants dins d'un àmbit de més de 95 km² que inclou Barcelona (sense la Zona Franca ni Vallvidrera, el Tibidabo i les Planes) i parts de l'Hospitalet de Llobregat, Esplugues, Cornellà i Sant Adrià de Besòs. L'objectiu és millorar la qualitat de l'aire, una de les prioritats d'una ciutat intel·ligent i sostenible.</p>
+      <div class="taula-desplacable">
+        <table class="taula">
+          <caption>Qui hi pot circular (dies feiners de 7 a 20 h)</caption>
+          <thead>
+            <tr><th scope="col">Etiqueta</th><th scope="col">Pot circular per la ZBE?</th><th scope="col">Exemples</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0 emissions</th><td>✅ Sí, sense restriccions</td><td>Elèctrics i híbrids endollables amb més de 40 km d'autonomia elèctrica</td></tr>
+            <tr><th scope="row">ECO</th><td>✅ Sí</td><td>Híbrids no endollables, gas natural o GLP</td></tr>
+            <tr><th scope="row">C i B</th><td>✅ Sí (en episodis de contaminació hi pot haver més restriccions)</td><td>Gasolina des del 2000 i dièsel des del 2006 aproximadament</td></tr>
+            <tr><th scope="row">Sense etiqueta</th><td>❌ No (llevat de moratòries i excepcions)</td><td>Gasolina anteriors al 2000 i dièsel anteriors al 2006</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Ajudes -->
+    <section class="bloc" id="ajudes" aria-labelledby="titol-ajudes">
+      <h2 id="titol-ajudes">Ajudes i bonificacions</h2>
+      <div class="graella-targetes">
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🚗</span>
+          <h3>Pla MOVES: compra</h3>
+          <span class="targeta-dada">fins a 7.000 €</span>
+          <p>El programa estatal MOVES ha subvencionat la compra de cotxes elèctrics per a particulars: fins a 7.000 € si es dona de baixa un cotxe antic i fins a 4.500 € si no. Es tramita a través del concessionari.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🔌</span>
+          <h3>Pla MOVES: punt de recàrrega</h3>
+          <span class="targeta-dada">fins al 70–80 %</span>
+          <p>El mateix programa ha cobert una part important del cost d'instal·lar un punt de recàrrega a casa o al pàrquing comunitari.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🧾</span>
+          <h3>Impost de circulació</h3>
+          <span class="targeta-dada">fins a −75 %</span>
+          <p>Barcelona i molts altres municipis apliquen bonificacions a l'impost sobre vehicles (IVTM) per als vehicles elèctrics.</p>
+        </article>
+        <article class="targeta">
+          <span class="icona" aria-hidden="true">🅿️</span>
+          <h3>Aparcament regulat</h3>
+          <span class="targeta-dada">Àrea blava i verda</span>
+          <p>Els vehicles amb etiqueta 0 poden tenir tarifes reduïdes o gratuïtat a les zones d'aparcament regulat de Barcelona, registrant el vehicle a l'aplicació de BSM.</p>
+        </article>
+      </div>
+      <p class="avis-oficial"><strong>Important:</strong> les quanties i els terminis de les ajudes canvien amb cada convocatòria. Abans de comprar, consulta les condicions vigents a les fonts oficials: <a href="https://www.idae.es/">IDAE (Pla MOVES)</a>, <a href="https://www.dgt.es/">DGT (etiquetes)</a> i <a href="https://www.zbe.barcelona/">ZBE Barcelona</a>.</p>
+    </section>
+
+    <!-- 4. Sense garatge -->
+    <section class="bloc" id="sense-garatge" aria-labelledby="titol-garatge">
+      <h2 id="titol-garatge">I si visc en un pis sense garatge?</h2>
+      <p>És la situació més habitual a Barcelona i no impedeix tenir un elèctric. Les opcions més comunes són:</p>
+      <ul class="llista-punts-clau">
+        <li><strong>Plaça al pàrquing comunitari:</strong> la normativa et permet instal·lar-hi un punt de recàrrega comunicant-ho prèviament a la comunitat, sense necessitar-ne l'aprovació en junta. La instal·lació i el consum van a càrrec teu.</li>
+        <li><strong>Pàrquings públics de BSM:</strong> molts tenen places amb punt de recàrrega i abonaments per a residents.</li>
+        <li><strong>Punts públics al carrer:</strong> la xarxa municipal Endolla Barcelona té punts semiràpids i ràpids repartits per la ciutat (consulta el <a href="on-carregar.html">mapa</a>).</li>
+        <li><strong>A la feina o als supermercats:</strong> cada vegada més empreses i centres comercials ofereixen càrrega mentre hi ets.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Mites (preguntes desplegables) -->
+    <section class="bloc" id="mites" aria-labelledby="titol-mites">
+      <h2 id="titol-mites">Mites sobre el cotxe elèctric</h2>
+      <p>Clica cada pregunta per veure'n la resposta.</p>
+
+      <div class="acordio-controls">
+        <button type="button" id="obre-tot">Obre-ho tot</button>
+        <button type="button" id="tanca-tot">Tanca-ho tot</button>
+      </div>
+
+      <div class="acordio" id="acordio-mites">
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-1" id="pregunta-1"><span><span class="mite">Mite</span>«No té prou autonomia per al dia a dia»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-1" role="region" aria-labelledby="pregunta-1" hidden>
+            <p>Els elèctrics actuals fan entre 300 i 500 km reals amb una càrrega, i a la ciutat consumeixen menys que a la carretera. La majoria de trajectes diaris a Barcelona són de menys de 30 km, així que n'hi ha prou amb carregar una o dues vegades per setmana.</p>
+          </div>
+        </div>
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-2" id="pregunta-2"><span><span class="mite">Mite</span>«La bateria s'espatlla als pocs anys»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-2" role="region" aria-labelledby="pregunta-2" hidden>
+            <p>Els fabricants solen garantir la bateria 8 anys o 160.000 km, i els estudis amb cotxes reals mostren pèrdues de capacitat petites amb el temps. Evitar quedar-se al 0 % i no carregar sempre fins al 100 % n'allarga encara més la vida.</p>
+          </div>
+        </div>
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-3" id="pregunta-3"><span><span class="mite">Mite</span>«Contamina més que un cotxe de gasolina si comptes la bateria»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-3" role="region" aria-labelledby="pregunta-3" hidden>
+            <p>Fabricar la bateria genera més emissions al principi, però es compensa en pocs anys d'ús. Tenint en compte tot el cicle de vida, un elèctric a Europa emet clarament menys CO₂ que un de combustió, i a més no emet gasos pel tub d'escapament al carrer.</p>
+          </div>
+        </div>
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-4" id="pregunta-4"><span><span class="mite">Mite</span>«Si no tinc garatge no el puc carregar»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-4" role="region" aria-labelledby="pregunta-4" hidden>
+            <p>Hi ha alternatives: punts públics d'Endolla, pàrquings de BSM amb recàrrega, la feina o els supermercats. Mira l'apartat <a href="#sense-garatge">Si no tens garatge</a> i el <a href="on-carregar.html">mapa de punts de càrrega</a>.</p>
+          </div>
+        </div>
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-5" id="pregunta-5"><span><span class="mite">Mite</span>«Surt molt més car»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-5" role="region" aria-labelledby="pregunta-5" hidden>
+            <p>El preu de compra encara és més alt, però l'energia costa molt menys si es carrega a casa (uns 3 € cada 100 km davant d'uns 10 € amb gasolina) i el manteniment és més barat. Amb les ajudes i les bonificacions, la diferència es pot recuperar en pocs anys.</p>
+          </div>
+        </div>
+        <div class="acordio-element">
+          <h3><button type="button" class="acordio-boto" aria-expanded="false" aria-controls="resposta-6" id="pregunta-6"><span><span class="mite">Mite</span>«Els elèctrics s'incendien més»</span></button></h3>
+          <div class="acordio-resposta" id="resposta-6" role="region" aria-labelledby="pregunta-6" hidden>
+            <p>Les dades disponibles indiquen que els cotxes elèctrics no s'incendien més que els de combustió, sinó menys. Quan passa, l'incendi és diferent i els bombers tenen protocols específics, però no és un risc més freqüent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="peu">
