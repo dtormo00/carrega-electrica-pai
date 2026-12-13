@@ -24,7 +24,15 @@ Projecte final de **Programació d'Aplicacions a Internet** (UAB, Grau de Gesti�
 
 **Part 3:** lloc publicat a WordPress.com amb el tema Twenty Twenty-Five i títol personalitzat. Té 5 pàgines al menú (Inici, Com funciona?, On es carrega?, Ajudes i ZBE i Notícies), 2 categories pròpies (Recàrrega, Ajudes i normativa) i 3 entrades amb text i imatges d'Openverse amb llicència lliure.
 
-**Part 4:** hi ha la pàgina d'inici amb menú responsive i 4 pàgines interiors. La pàgina «On carregar» té un mapa interactiu de Barcelona amb els 134 punts de recàrrega públics d'Endolla Barcelona, filtres per tipus de càrrega, ubicació i adreça, un comptador i un llistat que centra el mapa en el punt triat. Pendent: els continguts de les altres pàgines, la calculadora d'estalvi i el simulador de càrrega.
+**Part 4:** 5 pàgines amb el mateix menú responsive (menú hamburguesa en mòbil). Enllaços i vista en mòbil revisats.
+
+- **Inici:** presentació i targetes cap a cada secció.
+- **Com funciona:** peces del cotxe elèctric, autonomia, taula de tipus de càrrega, connectors en pestanyes interactives (clic i fletxes del teclat) i comparativa amb la combustió.
+- **On carregar:** mapa interactiu de Barcelona amb els 134 punts de recàrrega públics d'Endolla Barcelona, filtres per tipus de càrrega, ubicació i adreça, un comptador i un llistat que centra el mapa en el punt triat.
+- **Ajudes i ZBE:** etiqueta 0, ZBE Rondes, ajudes i bonificacions, opcions per a qui no té garatge i mites en preguntes desplegables fetes amb JavaScript.
+- **Eines:** simulador del temps de càrrega (capacitat, % inicial i final, potència del carregador) amb bateria animada; en càrrega ràpida, la potència baixa a partir del 80 %.
+
+Pendent: la calculadora d'estalvi elèctric vs. gasolina a la pàgina «Eines».
 
 > El mapa necessita connexió a internet per carregar Leaflet i el fons cartogràfic. Si no n'hi ha, els filtres i el llistat continuen funcionant.
 
