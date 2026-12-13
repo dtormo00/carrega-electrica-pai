@@ -1,0 +1,241 @@
+/* Càrrega Elèctrica · Estils de la pàgina «Eines» (simulador de càrrega; la calculadora d'estalvi és pendent) */
+
+.entradeta {
+  max-width: 65ch;
+  color: var(--text-suau);
+  font-size: 1.05rem;
+}
+
+/* ---------- Targeta de cada eina ---------- */
+.eina {
+  margin-top: 2rem;
+  padding: 1.75rem;
+  border: 1px solid var(--vora);
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+}
+
+.eina-capcalera {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.eina-capcalera h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.45rem;
+}
+
+.eina-capcalera p {
+  margin: 0;
+  color: var(--text-suau);
+}
+
+.eina-cos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ---------- Formularis ---------- */
+.camp-eina {
+  margin-bottom: 1rem;
+}
+
+.camp-eina label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.camp-eina label output {
+  color: var(--verd-fosc);
+  font-weight: 800;
+}
+
+.camp-eina input[type="number"],
+.camp-eina select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--vora);
+  border-radius: 10px;
+  background: var(--blanc);
+  font: inherit;
+}
+
+.camp-eina input[type="number"]:focus,
+.camp-eina select:focus {
+  outline: none;
+  border-color: var(--verd);
+  box-shadow: 0 0 0 4px rgba(15, 138, 95, 0.15);
+}
+
+.camp-eina input[type="range"] {
+  width: 100%;
+  accent-color: var(--verd);
+}
+
+.camp-eina .camp-erroni {
+  border-color: #b3261e;
+  background: #fdecea;
+}
+
+.error-eina {
+  min-height: 1.1em;
+  margin: 0.25rem 0 0;
+  color: #b3261e;
+  font-size: 0.85rem;
+}
+
+.botons-eina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.botons-eina .boto {
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botons-eina .boto-secundari {
+  border: 2px solid var(--verd);
+}
+
+.botons-eina .boto:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Bateria animada ---------- */
+.bateria {
+  display: flex;
+  align-items: center;
+  max-width: 420px;
+  margin: 0 auto 1rem;
+}
+
+.bateria-cos {
+  position: relative;
+  flex: 1;
+  height: 110px;
+  padding: 8px;
+  border: 6px solid var(--text);
+  border-radius: 18px;
+  background: var(--blanc);
+}
+
+.bateria-nivell {
+  width: 20%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--verd), #3ddc97);
+}
+
+.bateria-nivell.nivell-mitja {
+  background: linear-gradient(90deg, #e69a00, var(--groc));
+}
+
+.bateria-nivell.nivell-baix {
+  background: linear-gradient(90deg, #b3261e, #e5533d);
+}
+
+.bateria-pol {
+  width: 14px;
+  height: 40px;
+  margin-left: 4px;
+  border-radius: 0 6px 6px 0;
+  background: var(--text);
+}
+
+.bateria-percent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 800;
+  text-shadow: 0 0 6px var(--blanc), 0 0 2px var(--blanc);
+}
+
+/* Mentre es carrega, el nivell fa pampallugues suaus */
+.carregant .bateria-nivell {
+  animation: pols 1s ease-in-out infinite;
+}
+
+@keyframes pols {
+  50% { filter: brightness(1.2); }
+}
+
+.rellotge {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--text-suau);
+}
+
+.rellotge strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Xifres de resultat ---------- */
+.xifres-eina {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.xifres-eina div {
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: var(--verd-clar);
+  text-align: center;
+}
+
+.xifres-eina dt {
+  color: var(--text-suau);
+  font-size: 0.82rem;
+}
+
+.xifres-eina dd {
+  margin: 0.2rem 0 0;
+  color: var(--verd-fosc);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.nota-eina {
+  margin: 0.9rem 0 0;
+  color: var(--text-suau);
+  font-size: 0.82rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .eina {
+    padding: 1.25rem;
+  }
+
+  .eina-cos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .xifres-eina {
+    grid-template-columns: 1fr;
+  }
+
+  .bateria-cos {
+    height: 90px;
+  }
+}
