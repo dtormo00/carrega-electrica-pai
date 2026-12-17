@@ -103,10 +103,86 @@
       </div>
     </section>
 
-    <!-- ===== Eina 2: calculadora d'estalvi (tasca de Gerard) =====
-         Va aquí, com una altra <section class="eina" id="calculadora"> amb les
-         mateixes classes (eina-capcalera, eina-cos, camp-eina...). El seu JavaScript
-         s'afegeix a js/eines.js, a la part «2) Calculadora d'estalvi». -->
+    <!-- ===== Eina 2: calculadora d'estalvi ===== -->
+    <section class="eina" id="calculadora" aria-labelledby="titol-calculadora">
+      <div class="eina-capcalera">
+        <span class="icona" aria-hidden="true">💶</span>
+        <div>
+          <h2 id="titol-calculadora">Calculadora d'estalvi: elèctric vs. gasolina</h2>
+          <p>Compara quant et costa l'energia en un any amb un cotxe elèctric i amb un de gasolina.</p>
+        </div>
+      </div>
+
+      <div class="eina-cos">
+        <form class="eina-formulari" id="form-calculadora" novalidate>
+          <div class="camp-eina">
+            <label for="km-any">Quilòmetres que fas a l'any</label>
+            <input type="number" id="km-any" min="500" max="100000" step="100" value="12000" inputmode="decimal">
+            <p class="error-eina" id="error-km-any" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="grup-eina">
+            <legend>⚡ Cotxe elèctric</legend>
+            <div class="camp-eina">
+              <label for="consum-electric">Consum (kWh/100 km)</label>
+              <input type="number" id="consum-electric" min="8" max="40" step="0.1" value="17" inputmode="decimal">
+              <p class="error-eina" id="error-consum-electric" aria-live="polite"></p>
+            </div>
+            <div class="camp-eina">
+              <label for="preu-kwh">Preu del kWh (€)</label>
+              <input type="number" id="preu-kwh" min="0.01" max="1.5" step="0.01" value="0.18" inputmode="decimal">
+              <p class="error-eina" id="error-preu-kwh" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="grup-eina">
+            <legend>⛽ Cotxe de gasolina</legend>
+            <div class="camp-eina">
+              <label for="consum-gasolina">Consum (l/100 km)</label>
+              <input type="number" id="consum-gasolina" min="2" max="25" step="0.1" value="6.5" inputmode="decimal">
+              <p class="error-eina" id="error-consum-gasolina" aria-live="polite"></p>
+            </div>
+            <div class="camp-eina">
+              <label for="preu-litre">Preu del litre (€)</label>
+              <input type="number" id="preu-litre" min="0.5" max="3" step="0.01" value="1.55" inputmode="decimal">
+              <p class="error-eina" id="error-preu-litre" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div class="botons-eina">
+            <button type="submit" class="boto boto-primari" id="boto-calcula">Calcula l'estalvi</button>
+            <button type="button" class="boto boto-secundari" id="boto-esborra">Valors per defecte</button>
+          </div>
+        </form>
+
+        <div class="eina-resultat" id="resultat-calculadora" aria-live="polite">
+          <dl class="xifres-eina xifres-cost">
+            <div class="cost-electric"><dt>Cost anual elèctric</dt><dd id="cost-electric">—</dd></div>
+            <div class="cost-gasolina"><dt>Cost anual gasolina</dt><dd id="cost-gasolina">—</dd></div>
+          </dl>
+
+          <div class="comparativa" aria-hidden="true">
+            <div class="comparativa-fila">
+              <span>Elèctric</span>
+              <div class="comparativa-pista"><div class="comparativa-barra barra-electric" id="barra-electric"></div></div>
+            </div>
+            <div class="comparativa-fila">
+              <span>Gasolina</span>
+              <div class="comparativa-pista"><div class="comparativa-barra barra-gasolina" id="barra-gasolina"></div></div>
+            </div>
+          </div>
+
+          <p class="estalvi" id="text-estalvi">Omple els camps i prem «Calcula l'estalvi».</p>
+
+          <dl class="xifres-eina">
+            <div><dt>Estalvi al mes</dt><dd id="estalvi-mes">—</dd></div>
+            <div><dt>Estalvi en 5 anys</dt><dd id="estalvi-5anys">—</dd></div>
+            <div><dt>Cost per 100 km</dt><dd id="cost-100km">—</dd></div>
+          </dl>
+          <p class="nota-eina">Només compara el cost de l'energia (electricitat o combustible). No inclou el preu de compra, l'assegurança ni el manteniment. Els valors per defecte són orientatius: posa-hi els preus de la teva tarifa i de la teva benzinera.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="peu">
