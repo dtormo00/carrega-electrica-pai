@@ -145,18 +145,139 @@ function exercici02() {
   resultats.appendChild(taula);
 }
 
-/* ---------- Exercici 2.3 · PENDENT (lliurament final) ---------- */
-function exercici03() {
-  // TODO: Calcula els accidents de cada districte i genera'n una llista HTML.
+/* ---------- Funció auxiliar per als exercicis 2.3 i 2.4 ---------- */
+
+// Nom que es mostra per a un districte. El codi -1 és el districte desconegut.
+function nomDistricte(codi, nom) {
+  if (codi === -1) {
+    return "Districte desconegut / no identificat";
+  }
+  return nom || `Districte ${codi}`;
 }
 
-/* ---------- Exercici 2.4 · PENDENT (lliurament final) ---------- */
+/* ---------- Exercici 2.3 · Accidents per districte ----------
+   Recorre obj, compta els registres de cada codi de districte (inclòs el -1)
+   i genera una llista HTML ordenada de més a menys accidents. */
+function exercici03() {
+  const resultats = preparaResultats("Exercici 03 · Accidents per districte");
+  if (!hiHaDades(resultats)) {
+    return;
+  }
+
+  // 1. Recompte per codi: { 1: { nom: "Ciutat Vella", total: n }, ... }
+  const recompte = {};
+  for (const accident of obj) {
+    const codi = accident.nDist;
+    if (recompte[codi] === undefined) {
+      recompte[codi] = { codi: codi, nom: accident.districte, total: 0 };
+    }
+    recompte[codi].total += 1;
+  }
+
+  // 2. Passem l'objecte a un array per poder-lo ordenar (de més a menys).
+  const districtes = Object.values(recompte);
+  districtes.sort((a, b) => b.total - a.total);
+  const maxim = districtes[0].total;
+
+  // 3. Frase resum.
+  const resum = document.createElement("p");
+  resum.className = "resultat-destacat";
+  resum.innerHTML =
+    `<strong>${formataNumero(obj.length)}</strong> accidents repartits en ` +
+    `<strong>${districtes.length}</strong> districtes. El que en té més és ` +
+    `<strong>${nomDistricte(districtes[0].codi, districtes[0].nom)}</strong>.`;
+  resultats.appendChild(resum);
+
+  // 4. Llista HTML generada dinàmicament: un <li> per districte.
+  const llista = document.createElement("ol");
+  llista.className = "llista-districtes";
+
+  for (const districte of districtes) {
+    const element = document.createElement("li");
+    if (districte.codi === -1) {
+      element.className = "districte-desconegut";
+    }
+
+    const nom = document.createElement("span");
+    nom.className = "districte-nom";
+    nom.textContent = nomDistricte(districte.codi, districte.nom);
+
+    const total = document.createElement("span");
+    total.className = "districte-total";
+    const percentatge = (districte.total / obj.length) * 100;
+    total.textContent =
+      `${formataNumero(districte.total)} (${percentatge.toFixed(1)} %)`;
+
+    const barra = document.createElement("span");
+    barra.className = "barra";
+    barra.style.width = `${((districte.total / maxim) * 100).toFixed(1)}%`;
+
+    element.append(nom, total, barra);
+    llista.appendChild(element);
+  }
+
+  resultats.appendChild(llista);
+}
+
+/* ---------- Exercici 2.4 · Accidents d'un districte seleccionat ----------
+   creaFormulari() (de script.js) crea el <select id="districtes">. El value de
+   cada opció és el NOM del districte. Amb un eventListener "change" comptem
+   els registres d'aquest districte i mostrem el total. */
 function exercici04() {
   creaFormulari();
-  // TODO: Afegeix un eventListener al selector creat per mostrar els accidents del districte triat.
+
+  const resultats = document.getElementById("resultats");
+  const selector = document.getElementById("districtes");
+
+  // Si no hi ha dades, creaFormulari() ja ha mostrat l'avís i no hi ha selector.
+  if (!selector) {
+    return;
+  }
+
+  // Títol al principi de la zona de resultats (creaFormulari la buida).
+  const encapcalament = document.createElement("h3");
+  encapcalament.className = "resultat-titol";
+  encapcalament.textContent = "Exercici 04 · Accidents d'un districte";
+  resultats.prepend(encapcalament);
+
+  // Contenidor on s'escriurà el resultat cada vegada que canviï el selector.
+  const sortida = document.createElement("div");
+  sortida.id = "resultat-districte";
+  sortida.className = "resultat-districte";
+  resultats.appendChild(sortida);
+
+  // Calcula i mostra el total del districte triat.
+  function mostraDistricte() {
+    const nomTriat = selector.value;
+    let total = 0;
+    let codi = null;
+    for (const accident of obj) {
+      if (accident.districte === nomTriat) {
+        total += 1;
+        codi = accident.nDist;
+      }
+    }
+
+    const percentatge = (total / obj.length) * 100;
+    sortida.innerHTML =
+      `<p class="districte-triat">${nomDistricte(codi, nomTriat)}</p>` +
+      `<p class="resultat-xifra">${formataNumero(total)}</p>` +
+      `<p class="resultat-explicacio">accidents registrats, el ` +
+      `${percentatge.toFixed(1)} % del total de la ciutat ` +
+      `(${formataNumero(obj.length)}).</p>`;
+  }
+
+  selector.addEventListener("change", mostraDistricte);
+
+  // Evita que prémer Intro dins del formulari recarregui la pàgina.
+  selector.form.addEventListener("submit", (event) => event.preventDefault());
+
+  // Mostrem de seguida el districte que surt seleccionat per defecte.
+  mostraDistricte();
 }
 
-/* ---------- Connexió del menú amb les funcions ----------
-   Els exercicis 03 i 04 es connectaran quan estiguin acabats. */
+/* ---------- Connexió del menú amb les funcions ---------- */
 document.getElementById("exer01").addEventListener("click", exercici01);
 document.getElementById("exer02").addEventListener("click", exercici02);
+document.getElementById("exer03").addEventListener("click", exercici03);
+document.getElementById("exer04").addEventListener("click", exercici04);
