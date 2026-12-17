@@ -89,3 +89,92 @@
 .fila-maxim .barra {
   background: var(--color-accent);
 }
+
+/* 8. Llista d'accidents per districte (exercici 03) */
+.llista-districtes {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: districte;
+}
+
+.llista-districtes li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  grid-template-areas:
+    "num nom total"
+    ".   barra barra";
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--color-vora);
+  counter-increment: districte;
+}
+
+.llista-districtes li::before {
+  grid-area: num;
+  content: counter(districte) ".";
+  color: var(--color-text-secundari);
+  font-weight: 700;
+}
+
+.districte-nom {
+  grid-area: nom;
+  font-weight: 600;
+}
+
+.districte-total {
+  grid-area: total;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.llista-districtes .barra {
+  grid-area: barra;
+  height: 0.45rem;
+}
+
+/* El districte desconegut (-1) es distingeix en cursiva i amb barra grisa */
+.districte-desconegut .districte-nom {
+  color: var(--color-text-secundari);
+  font-style: italic;
+}
+
+.districte-desconegut .barra {
+  background: var(--color-text-secundari);
+}
+
+/* 9. Selector i resultat del districte triat (exercici 04) */
+#resultats form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+#resultats form label {
+  font-weight: 700;
+}
+
+#districtes {
+  min-width: 16rem;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--color-primari);
+  border-radius: 0.5rem;
+  background: var(--color-superficie);
+  font: inherit;
+}
+
+.resultat-districte {
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  background: #e6f3f4;
+}
+
+.districte-triat {
+  margin: 0;
+  color: var(--color-primari-fosc);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
