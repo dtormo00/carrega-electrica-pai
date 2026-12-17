@@ -1,4 +1,4 @@
-/* Càrrega Elèctrica · Estils de la pàgina «Eines» (simulador de càrrega; la calculadora d'estalvi és pendent) */
+/* Càrrega Elèctrica · Estils de la pàgina «Eines» (simulador de càrrega i calculadora d'estalvi) */
 
 .entradeta {
   max-width: 65ch;
@@ -237,5 +237,98 @@
 
   .bateria-cos {
     height: 90px;
+  }
+}
+
+/* ---------- Calculadora d'estalvi ---------- */
+.grup-eina {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem 0.2rem;
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+}
+
+.grup-eina legend {
+  padding: 0 0.4rem;
+  color: var(--verd-fosc);
+  font-weight: 800;
+}
+
+.xifres-cost {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 1rem;
+}
+
+.xifres-cost .cost-gasolina {
+  background: #fdf3d7;
+}
+
+.xifres-cost .cost-gasolina dd {
+  color: #8a5a00;
+}
+
+/* Barres que comparen visualment els dos costos */
+.comparativa {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.comparativa-fila {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--text-suau);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.comparativa-pista {
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--fons);
+  overflow: hidden;
+}
+
+.comparativa-barra {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.barra-electric {
+  background: linear-gradient(90deg, var(--verd), #3ddc97);
+}
+
+.barra-gasolina {
+  background: linear-gradient(90deg, #e69a00, var(--groc));
+}
+
+.estalvi {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 5px solid var(--verd);
+  border-radius: 10px;
+  background: var(--verd-clar);
+}
+
+.estalvi strong {
+  color: var(--verd-fosc);
+}
+
+.estalvi.estalvi-negatiu {
+  border-left-color: #b3261e;
+  background: #fdecea;
+}
+
+.estalvi.estalvi-negatiu strong {
+  color: #b3261e;
+}
+
+@media (max-width: 480px) {
+  .xifres-cost {
+    grid-template-columns: 1fr;
   }
 }
