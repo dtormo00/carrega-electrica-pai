@@ -1,7 +1,7 @@
 /*
   Càrrega Elèctrica · Pàgina «Eines».
   1) Simulador del temps de càrrega amb una bateria animada.
-  2) Calculadora d'estalvi anual d'un cotxe elèctric respecte a un de gasolina (pendent).
+  2) Calculadora d'estalvi anual d'un cotxe elèctric respecte a un de gasolina.
 
   Tot es fa amb esdeveniments i manipulació del DOM, sense llibreries.
 */
@@ -209,14 +209,134 @@ function inicialitzaSimulador() {
 }
 
 /* ============================================================
-   2) Calculadora d'estalvi · PENDENT (tasca de Gerard)
-   Es poden reutilitzar validaCampNumeric(), formataEuros() i formataDecimal().
-   Recorda cridar la funció d'inicialització des del DOMContentLoaded de sota.
+   2) Calculadora d'estalvi: elèctric vs. gasolina
+   Cost anual = km/any × consum/100 × preu de l'energia.
    ============================================================ */
+
+// Camps de la calculadora: id de l'input i nom que surt als missatges d'error.
+const CAMPS_CALCULADORA = [
+  { id: "km-any", nom: "El nombre de quilòmetres anuals" },
+  { id: "consum-electric", nom: "El consum elèctric" },
+  { id: "preu-kwh", nom: "El preu del kWh" },
+  { id: "consum-gasolina", nom: "El consum de gasolina" },
+  { id: "preu-litre", nom: "El preu del litre" }
+];
+
+// Valors inicials de cada camp (els que hi ha a l'HTML), per al botó «Valors per defecte».
+const VALORS_PER_DEFECTE = {};
+
+// Valida tots els camps. Retorna un objecte amb els números o null si n'hi ha cap d'erroni.
+function llegeixCalculadora() {
+  const dades = {};
+  let totsValids = true;
+  for (const camp of CAMPS_CALCULADORA) {
+    const valor = validaCampNumeric(camp.id, camp.nom);
+    if (valor === null) {
+      totsValids = false;
+    }
+    dades[camp.id] = valor;
+  }
+  document.getElementById("boto-calcula").disabled = !totsValids;
+  return totsValids ? dades : null;
+}
+
+// Fa els càlculs a partir de les dades validades.
+function calculaEstalvi(dades) {
+  const km = dades["km-any"];
+  const costElectric = km * dades["consum-electric"] / 100 * dades["preu-kwh"];
+  const costGasolina = km * dades["consum-gasolina"] / 100 * dades["preu-litre"];
+  return {
+    costElectric,
+    costGasolina,
+    estalvi: costGasolina - costElectric,
+    cost100Electric: dades["consum-electric"] * dades["preu-kwh"],
+    cost100Gasolina: dades["consum-gasolina"] * dades["preu-litre"]
+  };
+}
+
+// Escriu els resultats a la pàgina i ajusta l'amplada de les barres.
+function mostraEstalvi(resultat) {
+  document.getElementById("cost-electric").textContent = formataEuros(resultat.costElectric);
+  document.getElementById("cost-gasolina").textContent = formataEuros(resultat.costGasolina);
+
+  // La barra més llarga ocupa el 100 % i l'altra és proporcional.
+  const maxim = Math.max(resultat.costElectric, resultat.costGasolina);
+  document.getElementById("barra-electric").style.width = `${(resultat.costElectric / maxim) * 100}%`;
+  document.getElementById("barra-gasolina").style.width = `${(resultat.costGasolina / maxim) * 100}%`;
+
+  const textEstalvi = document.getElementById("text-estalvi");
+  const estalviAbsolut = Math.abs(resultat.estalvi);
+  textEstalvi.classList.toggle("estalvi-negatiu", resultat.estalvi < 0);
+
+  if (Math.round(resultat.estalvi) === 0) {
+    textEstalvi.textContent = "Amb aquests valors, els dos cotxes costen pràcticament el mateix.";
+  } else if (resultat.estalvi > 0) {
+    const percentatge = (resultat.estalvi / resultat.costGasolina) * 100;
+    textEstalvi.innerHTML =
+      `Amb el cotxe elèctric t'estalvies <strong>${formataEuros(estalviAbsolut)} l'any</strong> ` +
+      `(un ${formataDecimal(percentatge, 0)} % menys).`;
+  } else {
+    textEstalvi.innerHTML =
+      `Amb aquests preus, el cotxe elèctric et costa <strong>${formataEuros(estalviAbsolut)} més l'any</strong>. ` +
+      `Prova amb una tarifa nocturna o carregant a casa.`;
+  }
+
+  // Si l'elèctric surt més car, l'«estalvi» es mostra amb signe negatiu.
+  const signe = resultat.estalvi < 0 ? "−" : "";
+  document.getElementById("estalvi-mes").textContent = signe + formataEuros(estalviAbsolut / 12);
+  document.getElementById("estalvi-5anys").textContent = signe + formataEuros(estalviAbsolut * 5);
+  document.getElementById("cost-100km").textContent =
+    `${formataDecimal(resultat.cost100Electric)} € vs. ${formataDecimal(resultat.cost100Gasolina)} €`;
+}
+
+// Buida els resultats (quan hi ha algun camp erroni).
+function buidaEstalvi() {
+  for (const id of ["cost-electric", "cost-gasolina", "estalvi-mes", "estalvi-5anys", "cost-100km"]) {
+    document.getElementById(id).textContent = "—";
+  }
+  document.getElementById("barra-electric").style.width = "0";
+  document.getElementById("barra-gasolina").style.width = "0";
+  const textEstalvi = document.getElementById("text-estalvi");
+  textEstalvi.classList.remove("estalvi-negatiu");
+  textEstalvi.textContent = "Corregeix els camps marcats en vermell per veure el resultat.";
+}
+
+// Botó «Calcula l'estalvi» i canvis en qualsevol camp: es recalcula al moment.
+function actualitzaCalculadora(event) {
+  if (event) {
+    event.preventDefault();
+  }
+  const dades = llegeixCalculadora();
+  if (dades === null) {
+    buidaEstalvi();
+    return;
+  }
+  mostraEstalvi(calculaEstalvi(dades));
+}
+
+// Botó «Valors per defecte»: torna a posar els valors inicials i recalcula.
+function restauraCalculadora() {
+  for (const camp of CAMPS_CALCULADORA) {
+    document.getElementById(camp.id).value = VALORS_PER_DEFECTE[camp.id];
+  }
+  actualitzaCalculadora();
+}
+
+function inicialitzaCalculadora() {
+  for (const camp of CAMPS_CALCULADORA) {
+    const input = document.getElementById(camp.id);
+    VALORS_PER_DEFECTE[camp.id] = input.value;
+    input.addEventListener("input", () => actualitzaCalculadora());
+  }
+  document.getElementById("form-calculadora").addEventListener("submit", actualitzaCalculadora);
+  document.getElementById("boto-esborra").addEventListener("click", restauraCalculadora);
+  actualitzaCalculadora();
+}
 
 /* ============================================================
    Inicialització
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   inicialitzaSimulador();
+  inicialitzaCalculadora();
 });
