@@ -20,7 +20,7 @@ Projecte final de **Programació d'Aplicacions a Internet** (UAB, Grau de Gesti�
 
 **Part 1:** el formulari té tots els camps, la validació progressiva (els camps següents queden bloquejats fins que l'actual és correcte), mostrar/ocultar contrasenya, els botons Esborrar i Enviar i el resum sense contrasenyes. No es fa servir cap expressió regular. Pendent: més proves i retocs visuals.
 
-**Part 2:** els apartats 2.1 (total de registres) i 2.2 (dia de la setmana amb més accidents) funcionen. Pendent: 2.3 (accidents per districte) i 2.4 (selector de districte).
+**Part 2:** els quatre apartats funcionen: 2.1 (total de registres), 2.2 (dia de la setmana amb més accidents), 2.3 (llista HTML d'accidents per districte, ordenada de més a menys i amb el districte desconegut −1) i 2.4 (selector de `creaFormulari()` amb un `eventListener` que mostra el total del districte triat).
 
 **Part 3:** lloc publicat a WordPress.com amb el tema Twenty Twenty-Five i títol personalitzat. Té 5 pàgines al menú (Inici, Com funciona?, On es carrega?, Ajudes i ZBE i Notícies), 2 categories pròpies (Recàrrega, Ajudes i normativa) i 3 entrades amb text i imatges d'Openverse amb llicència lliure.
 
@@ -30,9 +30,7 @@ Projecte final de **Programació d'Aplicacions a Internet** (UAB, Grau de Gesti�
 - **Com funciona:** peces del cotxe elèctric, autonomia, taula de tipus de càrrega, connectors en pestanyes interactives (clic i fletxes del teclat) i comparativa amb la combustió.
 - **On carregar:** mapa interactiu de Barcelona amb els 134 punts de recàrrega públics d'Endolla Barcelona, filtres per tipus de càrrega, ubicació i adreça, un comptador i un llistat que centra el mapa en el punt triat.
 - **Ajudes i ZBE:** etiqueta 0, ZBE Rondes, ajudes i bonificacions, opcions per a qui no té garatge i mites en preguntes desplegables fetes amb JavaScript.
-- **Eines:** simulador del temps de càrrega (capacitat, % inicial i final, potència del carregador) amb bateria animada; en càrrega ràpida, la potència baixa a partir del 80 %.
-
-Pendent: la calculadora d'estalvi elèctric vs. gasolina a la pàgina «Eines».
+- **Eines:** simulador del temps de càrrega (capacitat, % inicial i final, potència del carregador) amb bateria animada; en càrrega ràpida, la potència baixa a partir del 80 %. Calculadora d'estalvi elèctric vs. gasolina (km/any, kWh/100 km, €/kWh, l/100 km, €/litre) amb validació dels camps, cost anual de cada opció, barres comparatives i estalvi al mes, en 5 anys i per 100 km.
 
 > El mapa necessita connexió a internet per carregar Leaflet i el fons cartogràfic. Si no n'hi ha, els filtres i el llistat continuen funcionant.
 
